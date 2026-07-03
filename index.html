@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LankaStay — Discover Sri Lanka's Finest Stays</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans:['Inter','sans-serif'], display:['Playfair Display','serif'] } } }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="nav-bg fixed top-0 left-0 right-0 z-50" style="backdrop-filter:blur(14px)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" onclick="switchTab('home')" class="flex items-center gap-2.5 group flex-shrink-0">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors"><i data-lucide="palmtree" class="w-4 h-4 text-emerald-500"></i></div>
+                <span class="font-display text-lg font-semibold tracking-tight t-main">Lanka<span class="text-emerald-500">Stay</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-7">
+                <button onclick="switchTab('home')" class="nav-link active text-sm font-medium t-sub" data-tab="home">Home</button>
+                <button onclick="switchTab('destinations')" class="nav-link text-sm font-medium t-sub" data-tab="destinations">Destinations</button>
+                <button onclick="switchTab('hotels')" class="nav-link text-sm font-medium t-sub" data-tab="hotels">Hotels</button>
+                <button onclick="switchTab('booking')" class="nav-link text-sm font-medium t-sub" data-tab="booking">Booking</button>
+                <button onclick="switchTab('experiences')" class="nav-link text-sm font-medium t-sub" data-tab="experiences">Experiences</button>
+                <button onclick="switchTab('about')" class="nav-link text-sm font-medium t-sub" data-tab="about">About</button>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="theme-switch" onclick="toggleTheme()"><div class="theme-knob flex items-center justify-center"><i data-lucide="moon" class="w-3 h-3 text-yellow-300"></i><i data-lucide="sun" class="w-3 h-3 text-amber-600"></i></div></div>
+                <button onclick="showWishlist()" class="hidden md:flex text-sm t-sub hover:text-emerald-500 transition-colors items-center relative"><i data-lucide="heart" class="w-4 h-4"></i><span id="wishlistCount" class="absolute -top-1.5 -right-2 w-4 h-4 rounded-full bg-emerald-500 text-[9px] font-bold text-black flex items-center justify-center hidden">0</span></button>
+                <button onclick="switchTab('booking')" class="hidden md:block bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded-lg transition-all hover:shadow-lg hover:shadow-emerald-500/20">Book Now</button>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 rounded-lg t-sub hover-surface"><i data-lucide="menu" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 w-72 z-50 mm-bg backdrop-blur-xl p-6">
+        <div class="flex justify-between items-center mb-6"><span class="font-display text-lg font-semibold t-main">Menu</span><button onclick="toggleMobileMenu()" class="p-1.5 rounded-lg t-sub hover-surface"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+        <div class="flex flex-col gap-1">
+            <button onclick="switchTab('home');toggleMobileMenu()" class="text-left t-sub hover:text-emerald-500 py-2.5 px-3 rounded-lg hover-surface transition-colors flex items-center gap-3 text-sm"><i data-lucide="home" class="w-4 h-4"></i>Home</button>
+            <button onclick="switchTab('destinations');toggleMobileMenu()" class="text-left t-sub hover:text-emerald-500 py-2.5 px-3 rounded-lg hover-surface transition-colors flex items-center gap-3 text-sm"><i data-lucide="map" class="w-4 h-4"></i>Destinations</button>
+            <button onclick="switchTab('hotels');toggleMobileMenu()" class="text-left t-sub hover:text-emerald-500 py-2.5 px-3 rounded-lg hover-surface transition-colors flex items-center gap-3 text-sm"><i data-lucide="building-2" class="w-4 h-4"></i>Hotels</button>
+            <button onclick="switchTab('booking');toggleMobileMenu()" class="text-left t-sub hover:text-emerald-500 py-2.5 px-3 rounded-lg hover-surface transition-colors flex items-center gap-3 text-sm"><i data-lucide="calendar-check" class="w-4 h-4"></i>Booking</button>
+            <button onclick="switchTab('experiences');toggleMobileMenu()" class="text-left t-sub hover:text-emerald-500 py-2.5 px-3 rounded-lg hover-surface transition-colors flex items-center gap-3 text-sm"><i data-lucide="compass" class="w-4 h-4"></i>Experiences</button>
+            <button onclick="switchTab('about');toggleMobileMenu()" class="text-left t-sub hover:text-emerald-500 py-2.5 px-3 rounded-lg hover-surface transition-colors flex items-center gap-3 text-sm"><i data-lucide="info" class="w-4 h-4"></i>About</button>
+            <hr class="divider my-2">
+            <button onclick="showWishlist();toggleMobileMenu()" class="text-left t-sub hover:text-emerald-500 py-2.5 px-3 rounded-lg hover-surface transition-colors flex items-center gap-3 text-sm"><i data-lucide="heart" class="w-4 h-4"></i>Wishlist <span id="wishlistCountMobile" class="text-[10px] bg-emerald-500/10 text-emerald-600 px-1.5 py-0.5 rounded-full hidden">0</span></button>
+            <hr class="divider my-2">
+            <button onclick="switchTab('booking');toggleMobileMenu()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold py-3 rounded-lg transition-all text-center">Book Now</button>
+        </div>
+    </div>
+    <div id="mobileOverlay" class="fixed inset-0 z-40 hidden" style="background:rgba(0,0,0,.5)" onclick="toggleMobileMenu()"></div>
+
+    <!-- Mobile Bottom Nav -->
+    <div class="mobile-bottom-nav bnav-bg fixed bottom-0 left-0 right-0 z-40 backdrop-blur-xl px-2 py-1.5 justify-around items-center">
+        <button onclick="switchTab('home')" class="bnav flex flex-col items-center gap-0.5 py-1 px-3 rounded-lg" data-tab="home"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[10px] font-medium">Home</span></button>
+        <button onclick="switchTab('destinations')" class="bnav flex flex-col items-center gap-0.5 py-1 px-3 rounded-lg" data-tab="destinations"><i data-lucide="map" class="w-5 h-5"></i><span class="text-[10px] font-medium">Places</span></button>
+        <button onclick="switchTab('booking')" class="flex flex-col items-center gap-0.5 py-1 px-3 relative -top-3"><div class="w-12 h-12 rounded-full bg-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-600/30"><i data-lucide="plus" class="w-6 h-6 text-white"></i></div><span class="text-[10px] font-medium text-emerald-600">Book</span></button>
+        <button onclick="switchTab('hotels')" class="bnav flex flex-col items-center gap-0.5 py-1 px-3 rounded-lg" data-tab="hotels"><i data-lucide="building-2" class="w-5 h-5"></i><span class="text-[10px] font-medium">Hotels</span></button>
+        <button onclick="switchTab('about')" class="bnav flex flex-col items-center gap-0.5 py-1 px-3 rounded-lg" data-tab="about"><i data-lucide="user" class="w-5 h-5"></i><span class="text-[10px] font-medium">About</span></button>
+    </div>
+
+    <!-- ========== HOME ========== -->
+    <div id="tab-home" class="tab-content active">
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+            <div class="hero-video-wrap hero-vid-anim">
+                <video id="heroVideo" autoplay muted loop playsinline poster="https://picsum.photos/seed/srilanka-coast-palm/1920/1080.jpg">
+                    <source src="https://videos.pexels.com/video-files/3571264/3571264-uhd_2560_1440_30fps.mp4" type="video/mp4">
+                    <source src="https://videos.pexels.com/video-files/1739010/1739010-hd_1920_1080_25fps.mp4" type="video/mp4">
+                </video>
+                <div class="hero-tint"></div>
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="video-ctrl">
+                <button onclick="togglePlayPause()" id="playPauseBtn" class="vbtn" title="Play/Pause"><i data-lucide="pause" class="w-4 h-4" id="playPauseIcon"></i></button>
+                <div class="video-progress" onclick="seekVideo(event)" id="videoProgressBar"><div class="video-progress-fill" id="videoProgress" style="width:0%"></div></div>
+                <button onclick="toggleMute()" id="muteBtn" class="vbtn" title="Sound"><i data-lucide="volume-x" class="w-3.5 h-3.5" id="muteIcon"></i></button>
+            </div>
+            <div class="absolute top-32 right-16 w-72 h-72 bg-emerald-500/5 rounded-full blur-3xl float-anim hidden lg:block"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 text-center pt-28 pb-24 md:pt-32 md:pb-20">
+                <div class="badge-light inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6"><span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span><span class="text-[10px] font-semibold uppercase tracking-widest">Sri Lanka's #1 Booking Platform</span></div>
+                <h1 class="font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.05] tracking-tight mb-5 t-main">Discover<br><span class="text-transparent bg-clip-text" style="background-image:linear-gradient(135deg,#059669,#34d399)">Paradise</span> Stays</h1>
+                <p class="text-base sm:text-lg md:text-xl t-sub max-w-2xl mx-auto mb-8 leading-relaxed px-2">From golden beaches to misty mountains — find your perfect retreat across Sri Lanka's most breathtaking destinations.</p>
+                <div class="glass rounded-2xl p-3 sm:p-5 max-w-4xl mx-auto">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <div class="text-left col-span-2 md:col-span-1"><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1 block">Destination</label><select id="heroDestination" class="input-field w-full rounded-lg px-3 py-2.5 text-sm outline-none"><option value="">Any location</option><option>Colombo</option><option>Kandy</option><option>Galle</option><option>Ella</option><option>Mirissa</option><option>Sigiriya</option><option>Nuwara Eliya</option><option>Trincomalee</option><option>Bentota</option></select></div>
+                        <div class="text-left"><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1 block">Check In</label><input type="date" id="heroCheckIn" class="input-field w-full rounded-lg px-3 py-2.5 text-sm outline-none"></div>
+                        <div class="text-left"><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1 block">Guests</label><select class="input-field w-full rounded-lg px-3 py-2.5 text-sm outline-none"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select></div>
+                        <div class="flex items-end col-span-2 md:col-span-1"><button onclick="quickSearch()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center justify-center gap-2 text-sm"><i data-lucide="search" class="w-4 h-4"></i> Search</button></div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 sm:gap-14 mt-10">
+                    <div class="text-center"><div class="text-xl sm:text-3xl font-bold t-main">2,500+</div><div class="text-[10px] t-muted uppercase tracking-wider mt-0.5">Properties</div></div>
+                    <div class="text-center"><div class="text-xl sm:text-3xl font-bold t-main">150+</div><div class="text-[10px] t-muted uppercase tracking-wider mt-0.5">Destinations</div></div>
+                    <div class="text-center"><div class="text-xl sm:text-3xl font-bold t-main">50K+</div><div class="text-[10px] t-muted uppercase tracking-wider mt-0.5">Happy Guests</div></div>
+                    <div class="text-center"><div class="text-xl sm:text-3xl font-bold t-main">4.9</div><div class="text-[10px] t-muted uppercase tracking-wider mt-0.5">Rating</div></div>
+                </div>
+            </div>
+            <div class="absolute bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 t-muted hidden md:flex z-10"><span class="text-[10px] uppercase tracking-widest">Scroll to explore</span><i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i></div>
+        </section>
+
+        <section class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10">
+                    <div><span class="text-[10px] uppercase tracking-widest text-emerald-600 font-medium">Handpicked for you</span><h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight mt-2 t-main">Featured Stays</h2><p class="t-sub text-sm mt-2 max-w-md">Curated properties delivering extraordinary experiences.</p></div>
+                    <button onclick="switchTab('hotels')" class="text-sm text-emerald-600 hover:text-emerald-500 transition-colors flex items-center gap-1 mt-3 sm:mt-0 group">View all <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></button>
+                </div>
+                <div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-24 section-alt">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12"><span class="text-[10px] uppercase tracking-widest text-emerald-600 font-medium">Why LankaStay</span><h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight mt-2 t-main">Your Journey, Our Priority</h2></div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div class="card-surface rounded-xl p-4 md:p-6 text-center hover:border-emerald-500/20 transition-all group"><div class="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center mx-auto mb-3 group-hover:bg-emerald-500/20 transition-colors"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i></div><h3 class="font-medium text-sm md:text-base mb-1 t-main">Verified Properties</h3><p class="text-xs md:text-sm t-sub">Every listing personally inspected.</p></div>
+                    <div class="card-surface rounded-xl p-4 md:p-6 text-center hover:border-emerald-500/20 transition-all group"><div class="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center mx-auto mb-3 group-hover:bg-emerald-500/20 transition-colors"><i data-lucide="headphones" class="w-5 h-5 text-emerald-600"></i></div><h3 class="font-medium text-sm md:text-base mb-1 t-main">24/7 Support</h3><p class="text-xs md:text-sm t-sub">English, Sinhala & Tamil.</p></div>
+                    <div class="card-surface rounded-xl p-4 md:p-6 text-center hover:border-emerald-500/20 transition-all group"><div class="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center mx-auto mb-3 group-hover:bg-emerald-500/20 transition-colors"><i data-lucide="percent" class="w-5 h-5 text-emerald-600"></i></div><h3 class="font-medium text-sm md:text-base mb-1 t-main">Best Price</h3><p class="text-xs md:text-sm t-sub">Match + 10% off guarantee.</p></div>
+                    <div class="card-surface rounded-xl p-4 md:p-6 text-center hover:border-emerald-500/20 transition-all group"><div class="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center mx-auto mb-3 group-hover:bg-emerald-500/20 transition-colors"><i data-lucide="ban" class="w-5 h-5 text-emerald-600"></i></div><h3 class="font-medium text-sm md:text-base mb-1 t-main">Free Cancellation</h3><p class="text-xs md:text-sm t-sub">Cancel 48h before, full refund.</p></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========== DESTINATIONS ========== -->
+    <div id="tab-destinations" class="tab-content">
+        <section class="pt-24 pb-20 md:pt-28 md:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10 md:mb-14"><span class="text-[10px] uppercase tracking-widest text-emerald-600 font-medium">Explore the Island</span><h2 class="font-display text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight mt-2 t-main">Top Destinations</h2><p class="t-sub text-sm mt-3 max-w-lg mx-auto">From ancient temples to pristine beaches, discover your next adventure.</p></div>
+                <div id="destinationsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========== HOTELS ========== -->
+    <div id="tab-hotels" class="tab-content">
+        <section class="pt-24 pb-20 md:pt-28 md:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-8 md:mb-12"><span class="text-[10px] uppercase tracking-widest text-emerald-600 font-medium">Curated Collection</span><h2 class="font-display text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight mt-2 t-main">All Hotels & Rooms</h2></div>
+                <div class="card-surface rounded-xl p-3 sm:p-4 mb-6">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="flex-1 relative"><i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 t-muted"></i><input type="text" id="hotelSearch" oninput="renderHotels()" placeholder="Search hotels..." class="input-field w-full rounded-lg pl-9 pr-3 py-2.5 text-sm outline-none"></div>
+                        <div class="flex gap-2 overflow-x-auto pb-1 sm:pb-0">
+                            <button onclick="setFilter('all')" class="hfilter flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-f="all">All</button>
+                            <button onclick="setFilter('luxury')" class="hfilter flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-f="luxury">Luxury</button>
+                            <button onclick="setFilter('boutique')" class="hfilter flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-f="boutique">Boutique</button>
+                            <button onclick="setFilter('budget')" class="hfilter flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-f="budget">Budget</button>
+                            <button onclick="setFilter('villa')" class="hfilter flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-f="villa">Villa</button>
+                            <button onclick="setFilter('eco')" class="hfilter flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-f="eco">Eco</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mt-3 pt-3 divider border-t"><span class="text-[10px] uppercase tracking-widest t-muted font-medium">Sort:</span>
+                        <button onclick="setSort('recommended')" class="sbtn text-xs px-2 py-1 rounded transition-colors" data-s="recommended">Recommended</button>
+                        <button onclick="setSort('price-low')" class="sbtn text-xs px-2 py-1 rounded transition-colors" data-s="price-low">Price ↑</button>
+                        <button onclick="setSort('price-high')" class="sbtn text-xs px-2 py-1 rounded transition-colors" data-s="price-high">Price ↓</button>
+                        <button onclick="setSort('rating')" class="sbtn text-xs px-2 py-1 rounded transition-colors" data-s="rating">Rating</button>
+                    </div>
+                </div>
+                <p id="hotelCount" class="text-xs t-muted mb-4"></p>
+                <div id="hotelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========== BOOKING ========== -->
+    <div id="tab-booking" class="tab-content">
+        <section class="pt-24 pb-20 md:pt-28 md:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-8 md:mb-12"><span class="text-[10px] uppercase tracking-widest text-emerald-600 font-medium">Reserve Your Stay</span><h2 class="font-display text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight mt-2 t-main">Book Your Room</h2></div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2">
+                        <form id="bookingForm" onsubmit="handleBooking(event)" class="card-surface rounded-2xl p-4 sm:p-6 md:p-8 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1.5 block">Full Name *</label><input type="text" required placeholder="John Perera" class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none"></div>
+                                <div><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1.5 block">Email *</label><input type="email" required placeholder="john@example.com" class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none"></div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1.5 block">Phone *</label><input type="tel" required placeholder="+94 77 123 4567" class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none"></div>
+                                <div><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1.5 block">Destination *</label><select required id="bookingDestination" class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none"><option value="">Select destination</option><option>Colombo</option><option>Kandy</option><option>Galle</option><option>Ella</option><option>Mirissa</option><option>Sigiriya</option><option>Nuwara Eliya</option><option>Trincomalee</option><option>Bentota</option></select></div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1.5 block">Check-in *</label><input type="date" required id="bookingCheckIn" class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none"></div>
+                                <div><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1.5 block">Check-out *</label><input type="date" required id="bookingCheckOut" class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none"></div>
+                                <div><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1.5 block">Guests</label><select id="bookingGuests" class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option></select></div>
+                            </div>
+                            <div><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-2 block">Room Type *</label>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                    <label class="room-option cursor-pointer"><input type="radio" name="roomType" value="standard" class="hidden" checked><div class="room-card card-surface rounded-lg p-3 text-center transition-all hover:border-emerald-500/25"><i data-lucide="bed-single" class="w-5 h-5 mx-auto mb-1 text-emerald-600"></i><span class="text-xs font-medium block t-main">Standard</span><span class="text-[10px] t-sub">$40-80</span></div></label>
+                                    <label class="room-option cursor-pointer"><input type="radio" name="roomType" value="deluxe" class="hidden"><div class="room-card card-surface rounded-lg p-3 text-center transition-all hover:border-emerald-500/25"><i data-lucide="bed-double" class="w-5 h-5 mx-auto mb-1 text-emerald-600"></i><span class="text-xs font-medium block t-main">Deluxe</span><span class="text-[10px] t-sub">$80-150</span></div></label>
+                                    <label class="room-option cursor-pointer"><input type="radio" name="roomType" value="suite" class="hidden"><div class="room-card card-surface rounded-lg p-3 text-center transition-all hover:border-emerald-500/25"><i data-lucide="crown" class="w-5 h-5 mx-auto mb-1 text-emerald-600"></i><span class="text-xs font-medium block t-main">Suite</span><span class="text-[10px] t-sub">$150-300</span></div></label>
+                                    <label class="room-option cursor-pointer"><input type="radio" name="roomType" value="villa" class="hidden"><div class="room-card card-surface rounded-lg p-3 text-center transition-all hover:border-emerald-500/25"><i data-lucide="house" class="w-5 h-5 mx-auto mb-1 text-emerald-600"></i><span class="text-xs font-medium block t-main">Villa</span><span class="text-[10px] t-sub">$200-500</span></div></label>
+                                </div>
+                            </div>
+                            <div><label class="text-[10px] uppercase tracking-widest t-muted font-medium mb-1.5 block">Special Requests</label><textarea rows="3" placeholder="Airport pickup, dietary needs..." class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none resize-none"></textarea></div>
+                            <div class="flex items-start gap-3"><input type="checkbox" required id="terms" class="mt-1 accent-emerald-600 w-4 h-4"><label for="terms" class="text-xs t-sub">I agree to the <span class="text-emerald-600 cursor-pointer hover:underline">Terms</span> and <span class="text-emerald-600 cursor-pointer hover:underline">Cancellation Policy</span></label></div>
+                            <button type="submit" id="bookBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3.5 rounded-xl transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center justify-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4"></i>Confirm Reservation</button>
+                        </form>
+                    </div>
+                    <div class="space-y-5">
+                        <div class="card-surface rounded-2xl p-5"><h3 class="font-display text-lg font-semibold mb-4 t-main">Booking Summary</h3><div class="space-y-3 text-sm"><div class="flex justify-between"><span class="t-sub">Room (per night)</span><span id="summaryRoom" class="font-medium t-main">$60.00</span></div><div class="flex justify-between"><span class="t-sub">Nights</span><span id="summaryNights" class="font-medium t-main">1</span></div><div class="flex justify-between"><span class="t-sub">Guests</span><span id="summaryGuests" class="font-medium t-main">2</span></div><div class="flex justify-between"><span class="t-sub">Service fee</span><span class="font-medium t-main">$12.00</span></div><hr class="divider"><div class="flex justify-between text-base"><span class="font-medium t-main">Total</span><span id="summaryTotal" class="font-bold text-emerald-600">$72.00</span></div></div></div>
+                        <div class="card-surface rounded-2xl p-5 space-y-3">
+                            <div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i></div><div><p class="text-sm font-medium t-main">Secure Booking</p><p class="text-[10px] t-sub">SSL Encrypted</p></div></div>
+                            <div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="rotate-ccw" class="w-4 h-4 text-emerald-600"></i></div><div><p class="text-sm font-medium t-main">Free Cancellation</p><p class="text-[10px] t-sub">Up to 48h before</p></div></div>
+                            <div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="clock" class="w-4 h-4 text-emerald-600"></i></div><div><p class="text-sm font-medium t-main">Instant Confirmation</p><p class="text-[10px] t-sub">Within minutes</p></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========== EXPERIENCES ========== -->
+    <div id="tab-experiences" class="tab-content">
+        <section class="pt-24 pb-20 md:pt-28 md:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10 md:mb-14"><span class="text-[10px] uppercase tracking-widest text-emerald-600 font-medium">Beyond The Stay</span><h2 class="font-display text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight mt-2 t-main">Unique Experiences</h2></div>
+                <div id="experiencesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6"></div>
+                <div class="mt-16 md:mt-24"><div class="text-center mb-10"><span class="text-[10px] uppercase tracking-widest text-emerald-600 font-medium">Guest Stories</span><h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight mt-2 t-main">What Travelers Say</h2></div><div id="testimonialsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========== ABOUT ========== -->
+    <div id="tab-about" class="tab-content">
+        <section class="pt-24 pb-20 md:pt-28 md:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center mb-16 md:mb-24">
+                    <div><span class="text-[10px] uppercase tracking-widest text-emerald-600 font-medium">Our Story</span><h2 class="font-display text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight mt-2 mb-5 t-main">Connecting Travelers With <span class="text-emerald-600">Paradise</span></h2><p class="t-sub leading-relaxed mb-3 text-sm md:text-base">Founded in 2020, LankaStay was born from a simple idea: everyone deserves to experience the warmth, beauty, and hospitality of Sri Lanka without the stress of planning.</p><p class="t-sub leading-relaxed mb-3 text-sm md:text-base">Our team of local experts personally vets every property, curates every experience, and ensures your journey is seamless from booking to checkout.</p><p class="t-sub leading-relaxed text-sm md:text-base">We're not just a booking platform — we're your gateway to authentic Sri Lankan hospitality.</p></div>
+                    <div class="relative"><img src="https://picsum.photos/seed/srilanka-scenic-view/700/500.jpg" alt="Sri Lanka" class="rounded-2xl w-full object-cover h-64 sm:h-80 lg:h-96"><div class="absolute -bottom-4 -left-2 sm:-left-4 card-surface rounded-xl p-3 sm:p-4 flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-emerald-600"></i></div><div><p class="text-lg font-bold t-main">4.9/5</p><p class="text-[10px] t-sub">Guest Rating</p></div></div></div>
+                </div>
+                <div class="mb-16 md:mb-24"><div class="text-center mb-10"><span class="text-[10px] uppercase tracking-widest text-emerald-600 font-medium">The People</span><h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight mt-2 t-main">Meet Our Team</h2></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div class="card-surface rounded-xl p-5 text-center hover:border-emerald-500/20 transition-colors"><div class="w-16 h-16 rounded-full overflow-hidden mx-auto mb-3 border-2 border-emerald-500/20"><img src="https://picsum.photos/seed/team-sl-1/200/200.jpg" class="w-full h-full object-cover"></div><h3 class="font-medium text-sm t-main">Ruwan Fernando</h3><p class="text-xs text-emerald-600 mb-2">Co-Founder & CEO</p><p class="text-xs t-sub">Born in Colombo, passionate about sharing Sri Lanka.</p></div>
+                        <div class="card-surface rounded-xl p-5 text-center hover:border-emerald-500/20 transition-colors"><div class="w-16 h-16 rounded-full overflow-hidden mx-auto mb-3 border-2 border-emerald-500/20"><img src="https://picsum.photos/seed/team-sl-2/200/200.jpg" class="w-full h-full object-cover"></div><h3 class="font-medium text-sm t-main">Amaya Perera</h3><p class="text-xs text-emerald-600 mb-2">Head of Experiences</p><p class="text-xs t-sub">Knows every hidden gem on the island.</p></div>
+                        <div class="card-surface rounded-xl p-5 text-center hover:border-emerald-500/20 transition-colors"><div class="w-16 h-16 rounded-full overflow-hidden mx-auto mb-3 border-2 border-emerald-500/20"><img src="https://picsum.photos/seed/team-sl-3/200/200.jpg" class="w-full h-full object-cover"></div><h3 class="font-medium text-sm t-main">Dinesh Silva</h3><p class="text-xs text-emerald-600 mb-2">Property Relations</p><p class="text-xs t-sub">Ensures every hotel meets our standards.</p></div>
+                    </div>
+                </div>
+                <div class="card-surface rounded-2xl p-5 sm:p-8 md:p-12"><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                    <div><span class="text-[10px] uppercase tracking-widest text-emerald-600 font-medium">Get in Touch</span><h2 class="font-display text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight mt-2 mb-5 t-main">Contact Us</h2><p class="t-sub text-sm mb-6">Have questions? We'd love to hear from you.</p>
+                        <div class="space-y-4"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-600"></i></div><div><p class="text-sm font-medium t-main">Address</p><p class="text-xs t-sub">42 Galle Road, Colombo 03</p></div></div><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="phone" class="w-4 h-4 text-emerald-600"></i></div><div><p class="text-sm font-medium t-main">Phone</p><p class="text-xs t-sub">+94 11 234 5678</p></div></div><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="w-4 h-4 text-emerald-600"></i></div><div><p class="text-sm font-medium t-main">Email</p><p class="text-xs t-sub">hello@lankastay.lk</p></div></div></div>
+                    </div>
+                    <form onsubmit="handleContact(event)" class="space-y-4"><input type="text" required placeholder="Your Name" class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none"><input type="email" required placeholder="Your Email" class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none"><textarea rows="4" required placeholder="Your Message" class="input-field w-full rounded-lg px-4 py-3 text-sm outline-none resize-none"></textarea><button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-lg transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center justify-center gap-2 text-sm"><i data-lucide="send" class="w-4 h-4"></i>Send Message</button></form>
+                </div></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="dark:border-white/5 light:border-black/5 border-t py-10 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+                <div class="col-span-2 md:col-span-1"><div class="flex items-center gap-2 mb-3"><div class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center"><i data-lucide="palmtree" class="w-3.5 h-3.5 text-emerald-500"></i></div><span class="font-display text-base font-semibold t-main">Lanka<span class="text-emerald-500">Stay</span></span></div><p class="text-xs t-sub leading-relaxed">Sri Lanka's premier hotel booking platform.</p></div>
+                <div><h4 class="text-xs font-medium mb-3 uppercase tracking-wider t-main">Quick Links</h4><ul class="space-y-1.5"><li><button onclick="switchTab('home')" class="text-xs t-sub hover:text-emerald-600 transition-colors">Home</button></li><li><button onclick="switchTab('destinations')" class="text-xs t-sub hover:text-emerald-600 transition-colors">Destinations</button></li><li><button onclick="switchTab('hotels')" class="text-xs t-sub hover:text-emerald-600 transition-colors">Hotels</button></li><li><button onclick="switchTab('booking')" class="text-xs t-sub hover:text-emerald-600 transition-colors">Booking</button></li></ul></div>
+                <div><h4 class="text-xs font-medium mb-3 uppercase tracking-wider t-main">Top Places</h4><ul class="space-y-1.5"><li><span class="text-xs t-sub hover:text-emerald-600 transition-colors cursor-pointer">Colombo</span></li><li><span class="text-xs t-sub hover:text-emerald-600 transition-colors cursor-pointer">Kandy</span></li><li><span class="text-xs t-sub hover:text-emerald-600 transition-colors cursor-pointer">Galle</span></li><li><span class="text-xs t-sub hover:text-emerald-600 transition-colors cursor-pointer">Ella</span></li></ul></div>
+                <div><h4 class="text-xs font-medium mb-3 uppercase tracking-wider t-main">Newsletter</h4><p class="text-xs t-sub mb-2">Get the latest deals.</p><form onsubmit="handleNewsletter(event)" class="flex gap-1.5"><input type="email" required placeholder="Email" class="input-field flex-1 rounded-lg px-2.5 py-2 text-xs outline-none"><button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-xs font-semibold transition-all"><i data-lucide="arrow-right" class="w-3 h-3"></i></button></form></div>
+            </div>
+            <div class="divider border-t pt-6 flex flex-col sm:flex-row justify-between items-center gap-3"><p class="text-[10px] t-muted">© 2025 LankaStay. All rights reserved.</p><div class="flex items-center gap-4"><span class="text-[10px] t-muted hover:text-emerald-600 cursor-pointer transition-colors">Privacy</span><span class="text-[10px] t-muted hover:text-emerald-600 cursor-pointer transition-colors">Terms</span><span class="text-[10px] t-muted hover:text-emerald-600 cursor-pointer transition-colors">Cookies</span></div></div>
+        </div>
+    </footer>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-bg" style="backdrop-filter:blur(4px)">
+        <div class="card-surface rounded-2xl p-6 w-full max-w-md max-h-[80vh] overflow-y-auto relative" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-4"><h3 class="font-display text-xl font-semibold t-main flex items-center gap-2"><i data-lucide="heart" class="w-5 h-5 text-red-500"></i>Wishlist</h3><button onclick="closeWishlist()" class="p-1.5 rounded-lg t-sub hover-surface"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+            <div id="wishlistContent"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast fixed bottom-16 md:bottom-6 right-4 z-50 card-surface rounded-xl p-3.5 flex items-center gap-3 max-w-xs">
+        <div class="w-7 h-7 rounded-full bg-emerald-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i></div>
+        <div><p id="toastTitle" class="text-sm font-medium t-main">Success!</p><p id="toastMessage" class="text-[11px] t-sub">Action completed.</p></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
